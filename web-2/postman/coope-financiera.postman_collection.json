@@ -1,0 +1,144 @@
+{
+  "info": {
+    "name": "Coope Financiera API",
+    "_postman_id": "e2b7f8a2-0000-4c9a-9f2a-xxxxxxxxxxxx",
+    "description": "Colección para probar la API RESTful de la financiera (auth, socios, transacciones)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Auth - Register",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"admin\",\n  \"password\": \"adminpass\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/auth/register",
+          "host": ["{{base_url}}"],
+          "path": ["auth","register"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Auth - Login",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"admin\",\n  \"password\": \"adminpass\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/auth/login",
+          "host": ["{{base_url}}"],
+          "path": ["auth","login"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Socios - Create",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"identificacion\": \"ID100\",\n  \"nombre_completo\": \"Nombre Ejemplo\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/socios",
+          "host": ["{{base_url}}"],
+          "path": ["api","socios"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Socios - List",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/socios",
+          "host": ["{{base_url}}"],
+          "path": ["api","socios"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Socios - Get by ID",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/socios/1",
+          "host": ["{{base_url}}"],
+          "path": ["api","socios","1"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Transacciones - List",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/transaccion",
+          "host": ["{{base_url}}"],
+          "path": ["api","transaccion"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Transacciones - Create",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "X-API-KEY", "value": "{{api_key}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"socio_id\": 1,\n  \"tipo_transaccion\": \"DEPOSITO\",\n  \"monto\": 100\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/transaccion",
+          "host": ["{{base_url}}"],
+          "path": ["api","transaccion"]
+        }
+      },
+      "response": []
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "exec": [
+          "// prerequest script placeholder"
+        ]
+      }
+    }
+  ]
+}
